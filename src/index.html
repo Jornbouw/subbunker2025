@@ -1,0 +1,847 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>S-BUNKER - The Creative Music Agency</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="S-BUNKER, Music Production, Electronic Music Agency" name="keywords">
+    <meta content="Electronic Music Agency specializing in professional music production" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.theme.default.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #00C1F3;
+            --secondary: #FF4B55;
+            --dark: #0A0A0A;
+            --light: #FFFFFF;
+            --gray: #303030;
+            --gray-light: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Loader */
+        #spinner {
+            opacity: 0.9;
+            background: var(--dark) !important;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.7; }
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease-in-out;
+            padding: 20px 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand img {
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.4) contrast(1.2);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 1000px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Buttons */
+        .btn-custom {
+            padding: 12px 30px;
+            font-weight: 500;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.5s ease;
+            border: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+            box-shadow: 0 4px 15px rgba(0, 193, 243, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 193, 243, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background-color: rgba(10, 10, 10, 0.8);
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 193, 243, 0.2);
+            border: 1px solid rgba(0, 193, 243, 0.2);
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            margin-bottom: 20px;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-text {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('Subbunker%20Assets/s-bunker%20studio.jpg') center/cover no-repeat fixed;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .section-title span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 193, 243, 0.2);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background-color: rgba(10, 10, 10, 0.8);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 193, 243, 0.1);
+            border: 1px solid rgba(0, 193, 243, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            padding: 100px 0;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-info h4 {
+            color: var(--light);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 50px 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--light);
+            opacity: 0.7;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            .hero-section {
+                height: 80vh;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-section {
+                height: 70vh;
+            }
+            .stats-card, .feature-card {
+                margin-bottom: 30px;
+            }
+            .about-image {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<!-- Spinner Start -->
+<div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner"></div>
+</div>
+<!-- Spinner End -->
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a href="index.html" class="navbar-brand">
+            <img src="Subbunker%20Assets/S%20Bunker%20Logo%20alt.png" alt="S-BUNKER" width="100">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="#home" class="nav-item nav-link active">Home</a>
+                <a href="#about" class="nav-item nav-link">About</a>
+                <a href="#features" class="nav-item nav-link">Why Choose Us</a>
+                <a href="#portfolio" class="nav-item nav-link">Portfolio</a>
+                <a href="#contact" class="nav-item nav-link">Contact</a>
+            </div>
+            <div class="ms-3 d-none d-lg-block">
+                <a href="https://soundbetter.com/profiles/70116-s-bunker" class="btn btn-custom">Hire on SoundBetter</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- Navbar End -->
+
+<!-- Hero Section Start -->
+<section id="home" class="hero-section">
+    <video class="hero-video" autoplay loop muted playsinline>
+        <source src="pexels-cottonbro-5657835%20(2160p).mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1 class="hero-title wow fadeInUp" data-wow-delay="0.1s">S-BUNKER</h1>
+        <p class="hero-subtitle wow fadeInUp" data-wow-delay="0.3s">The Creative Music Agency</p>
+        <div class="wow fadeInUp" data-wow-delay="0.5s">
+            <a href="mailto:info@s-bunker.com?subject=Inquiry%20about%20your%20services&body=Dear%20Team,%0D%0A%0D%0AI'm interested in learning more about your services. Can you please provide me with additional information?%0D%0A%0D%0AThank you" class="btn btn-custom me-3">Contact Us</a>
+            <a href="#about" class="btn btn-custom btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+
+<!-- Stats Section Start -->
+<section id="stats" class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="stats-card text-center">
+                    <div class="stats-icon mx-auto">
+                        <i class="fa fa-users text-light"></i>
+                    </div>
+                    <h2 class="stats-number" data-toggle="counter-up">40</h2>
+                    <p class="stats-text">Combined Years of Experience</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="stats-card text-center">
+                    <div class="stats-icon mx-auto">
+                        <i class="fa fa-check text-light"></i>
+                    </div>
+                    <h2 class="stats-number" data-toggle="counter-up">143</h2>
+                    <p class="stats-text">Clients Helped</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="stats-card text-center">
+                    <div class="stats-icon mx-auto">
+                        <i class="fab fa-spotify text-light"></i>
+                    </div>
+                    <h2 class="stats-number" data-toggle="counter-up">20456793</h2>
+                    <p class="stats-text">Streams on Our Productions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Stats Section End -->
+
+<!-- About Section Start -->
+<section id="about" class="about-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 about-content wow fadeInLeft" data-wow-delay="0.1s">
+                <h2 class="section-title"><span>About</span> Us</h2>
+                <p class="section-subtitle">Our Producers honed their skills through years of experience.</p>
+                <p class="mb-4">With over 40 years of combined experience in music production, we founded S-BUNKER, a dedicated agency committed to elevating music to professional standards and gaining recognition from the industry's top players. We partner exclusively with individuals we genuinely believe in, ensuring our expertise is focused on those with the greatest potential.</p>
+                <p class="mb-4">Our experienced engineers and producers are committed to fine-tuning productions to perfection. Through meticulous songwriting, mixing and mastering, we optimize the sound quality, transforming music into a standout masterpiece that captivates listeners and resonates with industry professionals.</p>
+                <a href="#portfolio" class="btn btn-custom mt-3">Our Portfolio</a>
+            </div>
+            <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
+                <div class="about-image">
+                    <img src="Subbunker%20Assets/s-bunker%20studio.jpg" alt="S-BUNKER Studio" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- About Section End -->
+
+<!-- Features Section Start -->
+<section id="features" class="features-section">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h2 class="section-title mb-5"><span>Why</span> Choose Us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cubes text-light"></i>
+                    </div>
+                    <h4 class="feature-title">Track Record</h4>
+                    <p class="feature-text">We boast a professional track record of collaborating with A-list DJs and influential tastemakers in the music industry.</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award text-light"></i>
+                    </div>
+                    <h4 class="feature-title">Extensive Experience</h4>
+                    <p class="feature-text">Our seasoned producers boast extensive experience, having spearheaded numerous writing camps and mixing sessions with publishers, record labels, and artists.</p>
+                </div>
+            </div>
+            <div class="col-md-4 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users-cog text-light"></i>
+                    </div>
+                    <h4 class="feature-title">Professional Equipment</h4>
+                    <p class="feature-text">Our studio boasts a comprehensive collection of analog gear and supports seamless integration with all major DAWs, including Cubase, Logic Pro, FL Studio, Ableton, and Bitwig.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mt-4 wow fadeInUp" data-wow-delay="0.7s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-film text-light"></i>
+                    </div>
+                    <h4 class="feature-title">Versatile Projects</h4>
+                    <p class="feature-text">We have successfully undertaken and delivered various music projects for renowned artists, partnered with prestigious brands, and ventured into the captivating world of cinematic projects.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mt-4 wow fadeInUp" data-wow-delay="0.9s">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headphones text-light"></i>
+                    </div>
+                    <h4 class="feature-title">Industry Support</h4>
+                    <p class="feature-text">Our productions have received support from top industry professionals, giving you confidence that your music will meet the highest standards in the electronic music scene.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Features Section End -->
+
+<!-- Portfolio Section Start -->
+<section id="portfolio" class="portfolio-section">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h2 class="section-title mb-5">Our <span>Portfolio</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="portfolio-item">
+                    <img src="Subbunker%20Assets/supported%20by.jpg" class="portfolio-img" alt="Portfolio Item">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <h4>Industry Support</h4>
+                            <p>Music Production</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more portfolio items as needed -->
+        </div>
+    </div>
+</section>
+<!-- Portfolio Section End -->
+
+<!-- Contact Section Start -->
+<section id="contact" class="contact-section py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h2 class="section-title mb-5">Get In <span>Touch</span></h2>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="stats-card h-100">
+                    <h3 class="mb-4">Let's Start a Project Together</h3>
+                    <p class="mb-4">Ready to elevate your music production to the next level? Get in touch with us to discuss your project and see how we can help you achieve your musical goals.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px; border-radius: 10px;">
+                            <i class="fa fa-map-marker-alt text-white"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0">Location</h5>
+                            <p class="mb-0">Aalsmeerderweg 283, Aalsmeer</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px; border-radius: 10px;">
+                            <i class="fa fa-envelope-open text-white"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0">Email</h5>
+                            <p class="mb-0">info@s-bunker.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="width: 50px; height: 50px; border-radius: 10px;">
+                            <i class="fab fa-spotify text-white"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0">Connect</h5>
+                            <a href="https://open.spotify.com/playlist/1VGqepaBB6hhNsba6I2qpR?si=4aed8b3f7e314576" class="text-decoration-none">Follow our Spotify Playlist</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="stats-card h-100">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent border-primary" id="name" placeholder="Your Name">
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control bg-transparent border-primary" id="email" placeholder="Your Email">
+                                    <label for="email">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent border-primary" id="subject" placeholder="Subject">
+                                    <label for="subject">Subject</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control bg-transparent border-primary" placeholder="Leave a message here" id="message" style="height: 150px"></textarea>
+                                    <label for="message">Message</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-custom w-100 py-3" type="submit">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact Section End -->
+
+<!-- Footer Start -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-logo">
+                    <img src="Subbunker%20Assets/S%20Bunker%20Logo%20alt.png" alt="S-BUNKER" width="120">
+                </div>
+                <p class="footer-text">S-BUNKER is a creative music agency specializing in professional electronic music production, mixing, and mastering services.</p>
+                <div class="footer-social">
+                    <a href="https://open.spotify.com/playlist/1VGqepaBB6hhNsba6I2qpR?si=4aed8b3f7e314576"><i class="fab fa-spotify"></i></a>
+                    <a href="https://www.instagram.com/sbunkeragency/"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:info@s-bunker.com"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-title">Quick Links</h4>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#features">Why Choose Us</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#contact">Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h4 class="footer-title">Newsletter</h4>
+                <p class="footer-text">Subscribe to our newsletter to receive the latest updates on our services and music releases.</p>
+                <div class="position-relative">
+                    <input class="form-control bg-transparent border-primary w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                    <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p class="mb-0">&copy; 2025 <a href="index.html" class="text-decoration-none">S-BUNKER</a>. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+<!-- Footer End -->
+
+<!-- Back to Top -->
+<a href="#" class="btn btn-lg btn-primary btn-lg-square rounded back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+<!-- JavaScript Libraries -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/counterup/counterup.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+<!-- Template Javascript -->
+<script>
+    // Spinner
+    var spinner = function () {
+        setTimeout(function () {
+            if ($('#spinner').length > 0) {
+                $('#spinner').removeClass('show');
+            }
+        }, 1000);
+    };
+    spinner();
+
+    // Initiate the wowjs
+    new WOW().init();
+
+    // Sticky Navbar
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > 50) {
+            $('.navbar').addClass('scrolled');
+        } else {
+            $('.navbar').removeClass('scrolled');
+        }
+    });
+
+    // Counter
+    $('[data-toggle="counter-up"]').counterUp({
+        delay: 10,
+        time: 2000
+    });
+
+    // Back to top button
+    $(window).scroll(function () {
+        if ($(this).scrollTop() > 300) {
+            $('.back-to-top').fadeIn('slow');
+        } else {
+            $('.back-to-top').fadeOut('slow');
+        }
+    });
+    $('.back-to-top').click(function () {
+        $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+        return false;
+    });
+
+    // Smooth scrolling on the navbar links
+    $(".navbar-nav a, .footer-links a").on('click', function (event) {
+        if (this.hash !== "") {
+            event.preventDefault();
+            $('html, body').animate({
+                scrollTop: $(this.hash).offset().top - 70
+            }, 1500, 'easeInOutExpo');
+        }
+    });
+</script>
+</body>
+
+</html>
